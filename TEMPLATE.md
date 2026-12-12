@@ -14,9 +14,9 @@ Replace every occurrence of these placeholders throughout all files:
 
 | Placeholder | Example | Description |
 |---|---|---|
-| `{CC}` | `DE` | ISO-3166 alpha-2 country code, uppercase |
+| `{CC}` | `XX` | ISO-3166 alpha-2 country code, uppercase |
 | `{cc}` | `de` | ISO-3166 alpha-2 country code, lowercase (GitHub topics, identifiers) |
-| `{RegulationName}` | `Lohnsteuer` | Regulation name, PascalCase, no spaces |
+| `{RegulationName}` | `Payroll` | Regulation name, PascalCase, no spaces |
 | `{Provider}` | `Acme` | Your organisation / GitHub account name |
 | `{YYYY}` | `2026` | Tax year |
 | `{PrimaryLanguage}` | `de` | ISO-639-1 language code of the regulation's primary language |
@@ -39,15 +39,15 @@ Replace every occurrence of these placeholders throughout all files:
 On GitHub: **Use this template → Create a new repository**
 
 Repo name convention: `Regulation.{CC}.{RegulationName}`
-Example: `Regulation.DE.Lohnsteuer`
+Example: `Regulation.XX.Payroll`
 
 Add GitHub Topics: `payrollengine`, `regulation`, `country-regulation`, `country-{cc}`, `{cc}-payroll`
 
 ### 2. Replace placeholders
 Find & replace in all files:
 ```
-{CC}               → DE
-{RegulationName}   → Lohnsteuer
+{CC}               → XX
+{RegulationName}   → Payroll
 {cc}               → de
 {Provider}         → Acme
 {YYYY}             → 2026
@@ -58,36 +58,36 @@ Rename files:
 ```
 YYYY/                                        → 2026/
 Data.Tax.YYYY/                               → Data.Tax.2026/
-YYYY/Regulation/{CC}.{RegulationName}.*      → 2026/Regulation/DE.Lohnsteuer.*
-YYYY/Regulation.CC.RegulationName.YYYY.csproj → 2026/Regulation.DE.Lohnsteuer.2026.csproj
-Data.Tax.YYYY/Regulation.CC.*.csproj        → Data.Tax.2026/Regulation.DE.Lohnsteuer.Data.Tax.2026.csproj
-YYYY/Tests/CC.Test.Setup.json               → 2026/Tests/DE.Test.Setup.json
-YYYY/Tests/CC.Test.CompanyCases.json        → 2026/Tests/DE.Test.CompanyCases.json
+YYYY/Regulation/{CC}.{RegulationName}.*      → 2026/Regulation/XX.Payroll.*
+YYYY/Regulation.CC.RegulationName.YYYY.csproj → 2026/Regulation.XX.Payroll.2026.csproj
+Data.Tax.YYYY/Regulation.CC.*.csproj        → Data.Tax.2026/Regulation.XX.Payroll.Data.Tax.2026.csproj
+YYYY/Tests/CC.Test.Setup.json               → 2026/Tests/XX.Test.Setup.json
+YYYY/Tests/CC.Test.CompanyCases.json        → 2026/Tests/XX.Test.CompanyCases.json
 Test.YYYY.pecmd                              → Test.2026.pecmd
 ```
 
 Rename test folders (replace `{CC}`, `{nn}`, `{Scope}` with actual values):
 ```
-YYYY/Tests/WT-TC{nn}-{CC}-{Scope}/         → 2026/Tests/WT-TC1000-DE-BaseSalary/
-YYYY/Tests/GUARD-TC{n}-{CC}-{Scope}/       → 2026/Tests/GUARD-TC1-DE-MandatoryFields/
+YYYY/Tests/WT-TC{nn}-{CC}-{Scope}/         → 2026/Tests/WT-TC1000-XX-BaseSalary/
+YYYY/Tests/GUARD-TC{n}-{CC}-{Scope}/       → 2026/Tests/GUARD-TC1-XX-MandatoryFields/
 ```
 
 Rename script files (replace `{Scope}` and `{Domain}` with actual domain names):
 ```
 YYYY/Scripts/WageTypeValueFunction.{Scope}.Action.cs  → 2026/Scripts/WageTypeValueFunction.Gross.Action.cs
-YYYY/Scripts/{CC}{Domain}Algorithm.cs                 → 2026/Scripts/DE{Domain}Algorithm.cs
+YYYY/Scripts/{CC}{Domain}Algorithm.cs                 → 2026/Scripts/XX{Domain}Algorithm.cs
 ```
 
 Rename doc files (replace `{CC}`, `{RegulationName}`, `{Month}`, `{YYYY}` with actual values):
 ```
-YYYY/Docs/{CC}.{RegulationName}-Model.md          → 2026/Docs/DE.Lohnsteuer-Model.md
-YYYY/Docs/{CC}.{RegulationName}-Design.md         → 2026/Docs/DE.Lohnsteuer-Design.md
-YYYY/Docs/{CC}.{RegulationName}-Actions.md        → 2026/Docs/DE.Lohnsteuer-Actions.md
-YYYY/Docs/{CC}.{RegulationName}-UseCases.md       → 2026/Docs/DE.Lohnsteuer-UseCases.md
-YYYY/Docs/{CC}.{RegulationName}-UncoveredCases.md → 2026/Docs/DE.Lohnsteuer-UncoveredCases.md
-YYYY/Docs/{CC}.{RegulationName}-Maintenance.md    → 2026/Docs/DE.Lohnsteuer-Maintenance.md
-YYYY/Docs/{CC}.{RegulationName}-ProviderStubs.md  → 2026/Docs/DE.Lohnsteuer-ProviderStubs.md
-YYYY/Docs/{CC}.{RegulationName}-Compliance.md     → 2026/Docs/DE.Lohnsteuer-Compliance.md
+YYYY/Docs/{CC}.{RegulationName}-Model.md          → 2026/Docs/XX.Payroll-Model.md
+YYYY/Docs/{CC}.{RegulationName}-Design.md         → 2026/Docs/XX.Payroll-Design.md
+YYYY/Docs/{CC}.{RegulationName}-Actions.md        → 2026/Docs/XX.Payroll-Actions.md
+YYYY/Docs/{CC}.{RegulationName}-UseCases.md       → 2026/Docs/XX.Payroll-UseCases.md
+YYYY/Docs/{CC}.{RegulationName}-UncoveredCases.md → 2026/Docs/XX.Payroll-UncoveredCases.md
+YYYY/Docs/{CC}.{RegulationName}-Maintenance.md    → 2026/Docs/XX.Payroll-Maintenance.md
+YYYY/Docs/{CC}.{RegulationName}-ProviderStubs.md  → 2026/Docs/XX.Payroll-ProviderStubs.md
+YYYY/Docs/{CC}.{RegulationName}-Compliance.md     → 2026/Docs/XX.Payroll-Compliance.md
 ```
 
 Update `.sln`: replace `YYYY` folder references and `.csproj` filenames throughout.
@@ -95,15 +95,15 @@ Update `.sln`: replace `YYYY` folder references and `.csproj` filenames througho
 ### 3. Configure `YYYY/Directory.Build.props`
 ```xml
 <Version>2026.1-beta.dev</Version>
-<Product>Payroll Engine Regulation DE.Lohnsteuer 2026</Product>
-<RepositoryUrl>https://github.com/Acme/Regulation.DE.Lohnsteuer.git</RepositoryUrl>
+<Product>Payroll Engine Regulation XX.Payroll 2026</Product>
+<RepositoryUrl>https://github.com/Acme/Regulation.XX.Payroll.git</RepositoryUrl>
 ```
 
 ### 4. Configure `Data.Tax.YYYY/Directory.Build.props`
 ```xml
 <Version>2026.1-beta.dev</Version>
-<Product>Payroll Engine Data Regulation DE.Lohnsteuer.Data.Tax 2026</Product>
-<RepositoryUrl>https://github.com/Acme/Regulation.DE.Lohnsteuer.git</RepositoryUrl>
+<Product>Payroll Engine Data Regulation XX.Payroll.Data.Tax 2026</Product>
+<RepositoryUrl>https://github.com/Acme/Regulation.XX.Payroll.git</RepositoryUrl>
 ```
 
 ### 5. Configure `YYYY/regulation-package.json`
@@ -208,8 +208,8 @@ all actions defined in that file to return `0` with no error.
 
 **TC naming conventions (non-negotiable):**
 ```
-Wage type tests:   WT-TC{nn}-{CC}-{Scope}     e.g. WT-TC1000-DE-BaseSalary
-Guard tests:       GUARD-TC{n}-{CC}-{Scope}   e.g. GUARD-TC1-DE-MandatoryFields
+Wage type tests:   WT-TC{nn}-{CC}-{Scope}     e.g. WT-TC1000-XX-BaseSalary
+Guard tests:       GUARD-TC{n}-{CC}-{Scope}   e.g. GUARD-TC1-XX-MandatoryFields
 ```
 
 Each TC lives in its own folder:
